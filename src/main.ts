@@ -1,99 +1,91 @@
-import {App, Editor, MarkdownView, Modal, Notice, Plugin} from 'obsidian';
-import {DEFAULT_SETTINGS, MyPluginSettings, SampleSettingTab} from "./settings";
+import {Editor, MarkdownView, Notice, Plugin, WorkspaceLeaf} from "obsidian";
+import {DEFAULT_SETTINGS, WordSpacerSettingTab, WordSpacerSettings} from "./settings";
+import {applyWordSpacerToSlice} from "./wordSpacer";
 
-// Remember to rename these classes and interfaces!
-
-export default class MyPlugin extends Plugin {
-	settings: MyPluginSettings;
+export default class WordSpacerPlugin extends Plugin {
+	settings: WordSpacerSettings;
+	private actionBoundLeaves = new WeakSet<WorkspaceLeaf>();
+	private actionElements: HTMLElement[] = [];
 
 	async onload() {
 		await this.loadSettings();
 
-		// This creates an icon in the left ribbon.
-		this.addRibbonIcon('dice', 'Sample', (evt: MouseEvent) => {
-			// Called when the user clicks the icon.
-			new Notice('This is a notice!');
+		this.addCommand({
+			id: "wrap-mixed-english-inline-code",
+			name: "中英混排：反引号包裹并补空格",
+			hotkeys: [
+				{
+					modifiers: ["Mod", "Shift"],
+					key: "S",
+				},
+			],
+			editorCallback: (editor: Editor) => this.runWordSpacer(editor),
 		});
 
-		// This adds a status bar item to the bottom of the app. Does not work on mobile apps.
-		const statusBarItemEl = this.addStatusBarItem();
-		statusBarItemEl.setText('Status bar text');
+		if (this.settings.showRibbonIcon) {
+			this.registerEvent(
+				this.app.workspace.on("active-leaf-change", (leaf) => {
+					this.bindActionToLeaf(leaf);
+				})
+			);
 
-		// This adds a simple command that can be triggered anywhere
-		this.addCommand({
-			id: 'open-modal-simple',
-			name: 'Open modal (simple)',
-			callback: () => {
-				new SampleModal(this.app).open();
-			}
-		});
-		// This adds an editor command that can perform some operation on the current editor instance
-		this.addCommand({
-			id: 'replace-selected',
-			name: 'Replace selected content',
-			editorCallback: (editor: Editor, view: MarkdownView) => {
-				editor.replaceSelection('Sample editor command');
-			}
-		});
-		// This adds a complex command that can check whether the current state of the app allows execution of the command
-		this.addCommand({
-			id: 'open-modal-complex',
-			name: 'Open modal (complex)',
-			checkCallback: (checking: boolean) => {
-				// Conditions to check
-				const markdownView = this.app.workspace.getActiveViewOfType(MarkdownView);
-				if (markdownView) {
-					// If checking is true, we're simply "checking" if the command can be run.
-					// If checking is false, then we want to actually perform the operation.
-					if (!checking) {
-						new SampleModal(this.app).open();
-					}
-
-					// This command will only show up in Command Palette when the check function returns true
-					return true;
+			this.app.workspace.onLayoutReady(() => {
+				for (const leaf of this.app.workspace.getLeavesOfType("markdown")) {
+					this.bindActionToLeaf(leaf);
 				}
-				return false;
-			}
-		});
+			});
+		}
 
-		// This adds a settings tab so the user can configure various aspects of the plugin
-		this.addSettingTab(new SampleSettingTab(this.app, this));
-
-		// If the plugin hooks up any global DOM events (on parts of the app that doesn't belong to this plugin)
-		// Using this function will automatically remove the event listener when this plugin is disabled.
-		this.registerDomEvent(document, 'click', (evt: MouseEvent) => {
-			new Notice("Click");
-		});
-
-		// When registering intervals, this function will automatically clear the interval when the plugin is disabled.
-		this.registerInterval(window.setInterval(() => console.log('setInterval'), 5 * 60 * 1000));
-
+		this.addSettingTab(new WordSpacerSettingTab(this.app, this));
 	}
 
 	onunload() {
+		for (const actionEl of this.actionElements) {
+			actionEl.remove();
+		}
+		this.actionElements = [];
+	}
+
+	private bindActionToLeaf(leaf: WorkspaceLeaf | null): void {
+		if (!leaf || this.actionBoundLeaves.has(leaf)) {
+			return;
+		}
+
+		const view = leaf.view;
+		if (!(view instanceof MarkdownView)) {
+			return;
+		}
+
+		const actionEl = view.addAction("case-sensitive", "中英混排格式化", () => {
+			this.runWordSpacer(view.editor);
+		});
+		this.actionBoundLeaves.add(leaf);
+		this.actionElements.push(actionEl);
+	}
+
+	private runWordSpacer(editor: Editor): void {
+		const selection = editor.getSelection();
+		if (selection.length > 0) {
+			const transformed = applyWordSpacerToSlice(selection);
+			if (transformed !== selection) {
+				editor.replaceSelection(transformed);
+			}
+			return;
+		}
+
+		const cursor = editor.getCursor();
+		const line = editor.getLine(cursor.line);
+		const transformedLine = applyWordSpacerToSlice(line);
+		if (transformedLine !== line) {
+			editor.setLine(cursor.line, transformedLine);
+		}
 	}
 
 	async loadSettings() {
-		this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData() as Partial<MyPluginSettings>);
+		this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData() as Partial<WordSpacerSettings>);
 	}
 
 	async saveSettings() {
 		await this.saveData(this.settings);
-	}
-}
-
-class SampleModal extends Modal {
-	constructor(app: App) {
-		super(app);
-	}
-
-	onOpen() {
-		let {contentEl} = this;
-		contentEl.setText('Woah!');
-	}
-
-	onClose() {
-		const {contentEl} = this;
-		contentEl.empty();
 	}
 }

@@ -1,7 +1,7 @@
 {
-	"name": "obsidian-sample-plugin",
+	"name": "obsidian-word-spacer",
 	"version": "1.0.0",
-	"description": "This is a sample plugin for Obsidian (https://obsidian.md)",
+	"description": "Obsidian plugin for mixed CJK-English spacing and inline-code wrapping.",
 	"main": "main.js",
 	"type": "module",
 	"scripts": {
