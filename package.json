@@ -8,6 +8,10 @@
 		"dev": "node esbuild.config.mjs",
 		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
 		"version": "node version-bump.mjs && git add manifest.json versions.json",
+		"release": "node release.mjs",
+		"release:patch": "node release.mjs --bump patch --push",
+		"release:minor": "node release.mjs --bump minor --push",
+		"release:major": "node release.mjs --bump major --push",
 		"lint": "eslint ."
 	},
 	"keywords": [],

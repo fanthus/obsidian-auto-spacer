@@ -5,5 +5,10 @@
 	"minAppVersion": "0.15.0",
 	"description": "Wrap mixed English segments with inline code and insert CJK-adjacent spaces.",
 	"author": "fanthus",
+	"authorUrl": "https://github.com/fanthus",
+	"fundingUrl": {
+		"GitHub Sponsor": "https://github.com/sponsors/fanthus",
+		"Buy Me a Coffee": "https://buymeacoffee.com/yjvtshjzw4j"
+	},
 	"isDesktopOnly": false
 }

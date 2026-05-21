@@ -1,90 +1,196 @@
-# Obsidian Sample Plugin
+# Word Spacer
 
-This is a sample plugin for Obsidian (https://obsidian.md).
+Obsidian 中英混排格式化插件。自动在中英文交界处补空格，并将英文片段用反引号包裹为行内代码。
 
-This project uses TypeScript to provide type checking and documentation.
-The repo depends on the latest plugin API (obsidian.d.ts) in TypeScript Definition format, which contains TSDoc comments describing what it does.
+## 功能
 
-This sample plugin demonstrates some of the basic functionality the plugin API can do.
-- Adds a ribbon icon, which shows a Notice when clicked.
-- Adds a command "Open modal (simple)" which opens a Modal.
-- Adds a plugin setting tab to the settings page.
-- Registers a global click event and output 'click' to the console.
-- Registers a global interval which logs 'setInterval' to the console.
+- 识别中文（含日文假名、汉字）与英文混排片段
+- 在中文与英文之间自动插入空格
+- 将英文片段包裹为 `` `inline code` ``
+- 跳过已有反引号、链接、标签等 Markdown 结构
+- 支持选中内容格式化，或未选中时格式化当前整行
+- 可选在编辑器顶部动作栏显示快捷按钮
 
-## First time developing plugins?
+## 使用方法
 
-Quick starting guide for new plugin devs:
+### 命令
 
-- Check if [someone already developed a plugin for what you want](https://obsidian.md/plugins)! There might be an existing plugin similar enough that you can partner up with.
-- Make a copy of this repo as a template with the "Use this template" button (login to GitHub if you don't see it).
-- Clone your repo to a local development folder. For convenience, you can place this folder in your `.obsidian/plugins/your-plugin-name` folder.
-- Install NodeJS, then run `npm i` in the command line under your repo folder.
-- Run `npm run dev` to compile your plugin from `main.ts` to `main.js`.
-- Make changes to `main.ts` (or create new `.ts` files). Those changes should be automatically compiled into `main.js`.
-- Reload Obsidian to load the new version of your plugin.
-- Enable plugin in settings window.
-- For updates to the Obsidian API run `npm update` in the command line under your repo folder.
+在命令面板中搜索 **「中英混排：反引号包裹并补空格」** 执行格式化。
 
-## Releasing new releases
+默认快捷键：`Cmd + Shift + S`（macOS）/ `Ctrl + Shift + S`（Windows / Linux）。
 
-- Update your `manifest.json` with your new version number, such as `1.0.1`, and the minimum Obsidian version required for your latest release.
-- Update your `versions.json` file with `"new-plugin-version": "minimum-obsidian-version"` so older versions of Obsidian can download an older version of your plugin that's compatible.
-- Create new GitHub release using your new version number as the "Tag version". Use the exact version number, don't include a prefix `v`. See here for an example: https://github.com/obsidianmd/obsidian-sample-plugin/releases
-- Upload the files `manifest.json`, `main.js`, `styles.css` as binary attachments. Note: The manifest.json file must be in two places, first the root path of your repository and also in the release.
-- Publish the release.
+### 设置
 
-> You can simplify the version bump process by running `npm version patch`, `npm version minor` or `npm version major` after updating `minAppVersion` manually in `manifest.json`.
-> The command will bump version in `manifest.json` and `package.json`, and add the entry for the new version to `versions.json`
+在 **设置 → 社区插件 → Word Spacer** 中可配置：
 
-## Adding your plugin to the community plugin list
+- **显示顶部按钮**：是否在编辑区顶部动作栏显示「中英混排格式化」按钮
 
-- Check the [plugin guidelines](https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines).
-- Publish an initial version.
-- Make sure you have a `README.md` file in the root of your repo.
-- Make a pull request at https://github.com/obsidianmd/obsidian-releases to add your plugin.
+## 安装
 
-## How to use
+### 从 GitHub Release 手动安装
 
-- Clone this repo.
-- Make sure your NodeJS is at least v16 (`node --version`).
-- `npm i` or `yarn` to install dependencies.
-- `npm run dev` to start compilation in watch mode.
+1. 从 [Releases](https://github.com/fanthus/obsidian-word-spacer/releases) 下载 `main.js`、`manifest.json`、`styles.css`
+2. 复制到你的库目录：
 
-## Manually installing the plugin
+```
+你的库/.obsidian/plugins/obsidian-word-spacer/
+```
 
-- Copy over `main.js`, `styles.css`, `manifest.json` to your vault `VaultFolder/.obsidian/plugins/your-plugin-id/`.
+3. 在 Obsidian 中启用插件：**设置 → 社区插件**
 
-## Improve code quality with eslint
-- [ESLint](https://eslint.org/) is a tool that analyzes your code to quickly find problems. You can run ESLint against your plugin to find common bugs and ways to improve your code. 
-- This project already has eslint preconfigured, you can invoke a check by running`npm run lint`
-- Together with a custom eslint [plugin](https://github.com/obsidianmd/eslint-plugin) for Obsidan specific code guidelines.
-- A GitHub action is preconfigured to automatically lint every commit on all branches.
+> 注意：仅复制源码无法运行，必须先构建生成 `main.js`，或从 Release 下载编译产物。
 
-## Funding URL
+## 开发
 
-You can include funding URLs where people who use your plugin can financially support it.
+### 环境要求
 
-The simple way is to set the `fundingUrl` field to your link in your `manifest.json` file:
+- [Node.js](https://nodejs.org/) 16 或更高版本（建议 18+）
+
+### 本地开发
+
+```bash
+git clone https://github.com/fanthus/obsidian-word-spacer.git
+cd obsidian-word-spacer
+npm install
+npm run dev
+```
+
+`npm run dev` 会以监听模式编译，将 `src/main.ts` 输出为 `main.js`。修改源码后重载 Obsidian 即可测试。
+
+生产构建：
+
+```bash
+npm run build
+```
+
+### 代码检查
+
+项目已配置 ESLint，可运行：
+
+```bash
+npm run lint
+```
+
+也可配合 Obsidian 专用规则插件 [eslint-plugin-obsidianmd](https://github.com/obsidianmd/eslint-plugin) 使用。仓库已配置 GitHub Action，会在各分支提交时自动执行 lint。
+
+## 发布流程
+
+本项目使用 `release.mjs` 自动构建并创建 GitHub Release。Obsidian 会从 Release 中下载 `main.js`、`manifest.json` 和 `styles.css`。
+
+仓库地址：[https://github.com/fanthus/obsidian-word-spacer](https://github.com/fanthus/obsidian-word-spacer)
+
+### 前置条件
+
+1. 安装 [Node.js](https://nodejs.org/)（建议 18+）
+2. 安装 [GitHub CLI](https://cli.github.com/) 并完成登录：
+
+```bash
+gh auth login
+```
+
+3. 安装依赖：
+
+```bash
+npm install
+```
+
+### 第一次发布
+
+确保 `manifest.json` 中的 `version` 已是目标版本（例如 `1.0.0`），然后执行：
+
+```bash
+npm run release -- --push
+```
+
+脚本会自动：
+
+1. 运行 `npm run build` 生成 `main.js`
+2. 创建与版本号同名的 git tag（例如 `1.0.0`，不要加 `v` 前缀）
+3. 推送分支和 tag 到 GitHub
+4. 创建 GitHub Release，并上传 `main.js`、`manifest.json`、`styles.css`
+
+### 后续版本发布
+
+根据改动类型选择版本号递增方式：
+
+| 命令 | 版本变化 | 适用场景 |
+|------|----------|----------|
+| `npm run release:patch` | `1.0.0` → `1.0.1` | 修复 bug、小改动 |
+| `npm run release:minor` | `1.0.0` → `1.1.0` | 新增功能，向后兼容 |
+| `npm run release:major` | `1.0.0` → `2.0.0` | 不兼容的大改动 |
+
+这些命令会自动升版本、同步 `manifest.json` 和 `versions.json`、构建、发布并推送到远端。
+
+若需要变更 Obsidian 最低版本要求，请先在 `manifest.json` 中更新 `minAppVersion`，再执行发布命令。
+
+### 常用选项
+
+预览将要执行的步骤，不实际发布：
+
+```bash
+npm run release -- --dry-run
+```
+
+自定义 Release 说明：
+
+```bash
+npm run release -- --bump patch --push --notes "修复中英文空格问题。"
+```
+
+从文件读取 Release 说明：
+
+```bash
+npm run release -- --bump patch --push --notes-file CHANGELOG.md
+```
+
+覆盖已有 Release（例如发布失败后重试）：
+
+```bash
+npm run release -- --push --force
+```
+
+查看全部参数：
+
+```bash
+node release.mjs --help
+```
+
+### 手动发布（可选）
+
+如果不使用脚本，也可以手动完成：
+
+1. 更新 `manifest.json` 中的 `version`
+2. 在 `versions.json` 中添加 `"新版本": "最低 Obsidian 版本"`
+3. 运行 `npm run build`
+4. 在 GitHub 创建 Release，tag 必须与 `version` 完全一致（例如 `1.0.0`）
+5. 上传 `main.js`、`manifest.json`、`styles.css` 作为附件
+
+### 提交到 Obsidian 社区插件
+
+完成 GitHub Release 后，可在 [community.obsidian.md](https://community.obsidian.md) 提交插件，填写仓库 URL 即可。详见 [提交插件](https://docs.obsidian.md/Plugins/Releasing/Submit+your+plugin)。
+
+## 赞助链接
+
+可在 `manifest.json` 中设置 `fundingUrl`，方便用户赞助：
 
 ```json
 {
-    "fundingUrl": "https://buymeacoffee.com"
+	"fundingUrl": "https://buymeacoffee.com"
 }
 ```
 
-If you have multiple URLs, you can also do:
+多个链接可写成对象：
 
 ```json
 {
-    "fundingUrl": {
-        "Buy Me a Coffee": "https://buymeacoffee.com",
-        "GitHub Sponsor": "https://github.com/sponsors",
-        "Patreon": "https://www.patreon.com/"
-    }
+	"fundingUrl": {
+		"Buy Me a Coffee": "https://buymeacoffee.com",
+		"GitHub Sponsor": "https://github.com/sponsors",
+		"Patreon": "https://www.patreon.com/"
+	}
 }
 ```
 
-## API Documentation
+## API 文档
 
-See https://docs.obsidian.md
+Obsidian 插件开发文档：<https://docs.obsidian.md>
