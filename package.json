@@ -1,6 +1,6 @@
 {
 	"name": "obsidian-word-spacer",
-	"version": "1.0.1",
+	"version": "1.0.0",
 	"description": "Obsidian plugin for mixed CJK-English spacing and inline-code wrapping.",
 	"main": "main.js",
 	"type": "module",
