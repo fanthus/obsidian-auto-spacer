@@ -1,4 +1,4 @@
-# Word Spacer
+# Auto Spacer
 
 Obsidian 中英混排格式化插件。自动在中英文交界处补空格，并将英文片段用反引号包裹为行内代码。
 
@@ -21,7 +21,7 @@ Obsidian 中英混排格式化插件。自动在中英文交界处补空格，�
 
 ### 设置
 
-在 **设置 → 社区插件 → Word Spacer** 中可配置：
+在 **设置 → 社区插件 → Auto Spacer** 中可配置：
 
 - **显示顶部按钮**：是否在编辑区顶部动作栏显示「中英混排格式化」按钮
 
@@ -29,11 +29,11 @@ Obsidian 中英混排格式化插件。自动在中英文交界处补空格，�
 
 ### 从 GitHub Release 手动安装
 
-1. 从 [Releases](https://github.com/fanthus/obsidian-word-spacer/releases) 下载 `main.js`、`manifest.json`、`styles.css`
+1. 从 [Releases](https://github.com/fanthus/obsidian-auto-spacer/releases) 下载 `main.js`、`manifest.json`、`styles.css`
 2. 复制到你的库目录：
 
 ```
-你的库/.obsidian/plugins/word-spacer/
+你的库/.obsidian/plugins/auto-spacer/
 ```
 
 3. 在 Obsidian 中启用插件：**设置 → 社区插件**
@@ -49,8 +49,8 @@ Obsidian 中英混排格式化插件。自动在中英文交界处补空格，�
 ### 本地开发
 
 ```bash
-git clone https://github.com/fanthus/obsidian-word-spacer.git
-cd obsidian-word-spacer
+git clone https://github.com/fanthus/obsidian-auto-spacer.git
+cd obsidian-auto-spacer
 npm install
 npm run dev
 ```
@@ -77,7 +77,7 @@ npm run lint
 
 本项目使用 `release.mjs` 自动构建并创建 GitHub Release。Obsidian 会从 Release 中下载 `main.js`、`manifest.json` 和 `styles.css`。
 
-仓库地址：[https://github.com/fanthus/obsidian-word-spacer](https://github.com/fanthus/obsidian-word-spacer)
+仓库地址：[https://github.com/fanthus/obsidian-auto-spacer](https://github.com/fanthus/obsidian-auto-spacer)
 
 ### 前置条件
 

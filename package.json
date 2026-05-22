@@ -1,5 +1,5 @@
 {
-	"name": "obsidian-word-spacer",
+	"name": "obsidian-auto-spacer",
 	"version": "1.0.0",
 	"description": "Obsidian plugin for mixed CJK-English spacing and inline-code wrapping.",
 	"main": "main.js",

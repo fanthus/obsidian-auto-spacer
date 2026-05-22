@@ -1,6 +1,6 @@
 {
-	"id": "word-spacer",
-	"name": "Word Spacer",
+	"id": "auto-spacer",
+	"name": "Auto Spacer",
 	"version": "1.0.0",
 	"minAppVersion": "0.15.0",
 	"description": "Wrap mixed English segments with inline code and insert CJK-adjacent spaces.",
