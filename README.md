@@ -33,7 +33,7 @@ Obsidian 中英混排格式化插件。自动在中英文交界处补空格，�
 2. 复制到你的库目录：
 
 ```
-你的库/.obsidian/plugins/obsidian-word-spacer/
+你的库/.obsidian/plugins/word-spacer/
 ```
 
 3. 在 Obsidian 中启用插件：**设置 → 社区插件**
