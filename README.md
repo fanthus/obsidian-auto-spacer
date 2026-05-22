@@ -1,52 +1,54 @@
+English | [中文](README.zh-CN.md)
+
 # Auto Spacer
 
-Obsidian 中英混排格式化插件。自动在中英文交界处补空格，并将英文片段用反引号包裹为行内代码。
+Obsidian plugin for mixed CJK–English typography. Inserts spaces at CJK–Latin boundaries and wraps English segments in inline code.
 
-## 功能
+## Features
 
-- 识别中文（含日文假名、汉字）与英文混排片段
-- 在中文与英文之间自动插入空格
-- 将英文片段包裹为 `` `inline code` ``
-- 跳过已有反引号、链接、标签等 Markdown 结构
-- 支持选中内容格式化，或未选中时格式化当前整行
-- 可选在编辑器顶部动作栏显示快捷按钮
+- Detects mixed Chinese (including Japanese kana and kanji) and English text
+- Inserts spaces between CJK and Latin characters
+- Wraps English segments in `` `inline code` ``
+- Skips existing backticks, links, tags, and other Markdown structures
+- Formats the current selection, or the entire current line when nothing is selected
+- Optional toolbar button in the editor header
 
-## 使用方法
+## Usage
 
-### 命令
+### Command
 
-在命令面板中搜索 **「中英混排：反引号包裹并补空格」** 执行格式化。
+Open the command palette and run **「中英混排：反引号包裹并补空格」** (Mixed CJK–English: wrap in backticks and add spaces).
 
-默认快捷键：`Cmd + Shift + S`（macOS）/ `Ctrl + Shift + S`（Windows / Linux）。
+Default shortcut: `Cmd + Shift + S` (macOS) / `Ctrl + Shift + S` (Windows / Linux).
 
-### 设置
+### Settings
 
-在 **设置 → 社区插件 → Auto Spacer** 中可配置：
+Configure under **Settings → Community plugins → Auto Spacer**:
 
-- **显示顶部按钮**：是否在编辑区顶部动作栏显示「中英混排格式化」按钮
+- **显示顶部按钮** (Show header button): show the “中英混排格式化” action in the editor toolbar
 
-## 安装
+## Installation
 
-### 从 GitHub Release 手动安装
+### Manual install from GitHub Release
 
-1. 从 [Releases](https://github.com/fanthus/obsidian-auto-spacer/releases) 下载 `main.js`、`manifest.json`、`styles.css`
-2. 复制到你的库目录：
+1. Download `main.js`, `manifest.json`, and `styles.css` from [Releases](https://github.com/fanthus/obsidian-auto-spacer/releases)
+2. Copy them into your vault:
 
 ```
-你的库/.obsidian/plugins/auto-spacer/
+YourVault/.obsidian/plugins/auto-spacer/
 ```
 
-3. 在 Obsidian 中启用插件：**设置 → 社区插件**
+3. Enable the plugin in Obsidian: **Settings → Community plugins**
 
-> 注意：仅复制源码无法运行，必须先构建生成 `main.js`，或从 Release 下载编译产物。
+> Source files alone are not enough—you must build `main.js` or download the compiled artifacts from a Release.
 
-## 开发
+## Development
 
-### 环境要求
+### Requirements
 
-- [Node.js](https://nodejs.org/) 16 或更高版本（建议 18+）
+- [Node.js](https://nodejs.org/) 16 or later (18+ recommended)
 
-### 本地开发
+### Local development
 
 ```bash
 git clone https://github.com/fanthus/obsidian-auto-spacer.git
@@ -55,123 +57,123 @@ npm install
 npm run dev
 ```
 
-`npm run dev` 会以监听模式编译，将 `src/main.ts` 输出为 `main.js`。修改源码后重载 Obsidian 即可测试。
+`npm run dev` watches and compiles `src/main.ts` to `main.js`. Reload Obsidian after code changes to test.
 
-生产构建：
+Production build:
 
 ```bash
 npm run build
 ```
 
-### 代码检查
+### Linting
 
-项目已配置 ESLint，可运行：
+ESLint is configured. Run:
 
 ```bash
 npm run lint
 ```
 
-也可配合 Obsidian 专用规则插件 [eslint-plugin-obsidianmd](https://github.com/obsidianmd/eslint-plugin) 使用。仓库已配置 GitHub Action，会在各分支提交时自动执行 lint。
+You can also use the Obsidian rules package [eslint-plugin-obsidianmd](https://github.com/obsidianmd/eslint-plugin). A GitHub Action runs lint on pushes to all branches.
 
-## 发布流程
+## Releasing
 
-本项目使用 `release.mjs` 自动构建并创建 GitHub Release。Obsidian 会从 Release 中下载 `main.js`、`manifest.json` 和 `styles.css`。
+This project uses `release.mjs` to build and create GitHub Releases. Obsidian downloads `main.js`, `manifest.json`, and `styles.css` from the release.
 
-仓库地址：[https://github.com/fanthus/obsidian-auto-spacer](https://github.com/fanthus/obsidian-auto-spacer)
+Repository: [https://github.com/fanthus/obsidian-auto-spacer](https://github.com/fanthus/obsidian-auto-spacer)
 
-### 前置条件
+### Prerequisites
 
-1. 安装 [Node.js](https://nodejs.org/)（建议 18+）
-2. 安装 [GitHub CLI](https://cli.github.com/) 并完成登录：
+1. Install [Node.js](https://nodejs.org/) (18+ recommended)
+2. Install [GitHub CLI](https://cli.github.com/) and sign in:
 
 ```bash
 gh auth login
 ```
 
-3. 安装依赖：
+3. Install dependencies:
 
 ```bash
 npm install
 ```
 
-### 第一次发布
+### First release
 
-确保 `manifest.json` 中的 `version` 已是目标版本（例如 `1.0.0`），然后执行：
+Set the target version in `manifest.json` (e.g. `1.0.0`), then run:
 
 ```bash
 npm run release -- --push
 ```
 
-脚本会自动：
+The script will:
 
-1. 运行 `npm run build` 生成 `main.js`
-2. 创建与版本号同名的 git tag（例如 `1.0.0`，不要加 `v` 前缀）
-3. 推送分支和 tag 到 GitHub
-4. 创建 GitHub Release，并上传 `main.js`、`manifest.json`、`styles.css`
+1. Run `npm run build` to produce `main.js`
+2. Create a git tag matching the version (e.g. `1.0.0`—no `v` prefix)
+3. Push the branch and tag to GitHub
+4. Create a GitHub Release and upload `main.js`, `manifest.json`, and `styles.css`
 
-### 后续版本发布
+### Subsequent releases
 
-根据改动类型选择版本号递增方式：
+Pick a bump type for your changes:
 
-| 命令 | 版本变化 | 适用场景 |
-|------|----------|----------|
-| `npm run release:patch` | `1.0.0` → `1.0.1` | 修复 bug、小改动 |
-| `npm run release:minor` | `1.0.0` → `1.1.0` | 新增功能，向后兼容 |
-| `npm run release:major` | `1.0.0` → `2.0.0` | 不兼容的大改动 |
+| Command | Version change | When to use |
+|---------|----------------|-------------|
+| `npm run release:patch` | `1.0.0` → `1.0.1` | Bug fixes, small changes |
+| `npm run release:minor` | `1.0.0` → `1.1.0` | New features, backward compatible |
+| `npm run release:major` | `1.0.0` → `2.0.0` | Breaking changes |
 
-这些命令会自动升版本、同步 `manifest.json` 和 `versions.json`、构建、发布并推送到远端。
+These commands bump the version, sync `manifest.json` and `versions.json`, build, publish, and push.
 
-若需要变更 Obsidian 最低版本要求，请先在 `manifest.json` 中更新 `minAppVersion`，再执行发布命令。
+Update `minAppVersion` in `manifest.json` before releasing if you require a newer Obsidian version.
 
-### 常用选项
+### Common options
 
-预览将要执行的步骤，不实际发布：
+Preview steps without publishing:
 
 ```bash
 npm run release -- --dry-run
 ```
 
-自定义 Release 说明：
+Custom release notes:
 
 ```bash
-npm run release -- --bump patch --push --notes "修复中英文空格问题。"
+npm run release -- --bump patch --push --notes "Fix spacing around punctuation."
 ```
 
-从文件读取 Release 说明：
+Read notes from a file:
 
 ```bash
 npm run release -- --bump patch --push --notes-file CHANGELOG.md
 ```
 
-覆盖已有 Release（例如发布失败后重试）：
+Replace an existing release (e.g. after a failed publish):
 
 ```bash
 npm run release -- --push --force
 ```
 
-查看全部参数：
+Full help:
 
 ```bash
 node release.mjs --help
 ```
 
-### 手动发布（可选）
+### Manual release (optional)
 
-如果不使用脚本，也可以手动完成：
+Without the script:
 
-1. 更新 `manifest.json` 中的 `version`
-2. 在 `versions.json` 中添加 `"新版本": "最低 Obsidian 版本"`
-3. 运行 `npm run build`
-4. 在 GitHub 创建 Release，tag 必须与 `version` 完全一致（例如 `1.0.0`）
-5. 上传 `main.js`、`manifest.json`、`styles.css` 作为附件
+1. Update `version` in `manifest.json`
+2. Add `"newVersion": "minObsidianVersion"` to `versions.json`
+3. Run `npm run build`
+4. Create a GitHub Release whose tag exactly matches `version` (e.g. `1.0.0`)
+5. Attach `main.js`, `manifest.json`, and `styles.css`
 
-### 提交到 Obsidian 社区插件
+### Submit to the Obsidian community catalog
 
-完成 GitHub Release 后，可在 [community.obsidian.md](https://community.obsidian.md) 提交插件，填写仓库 URL 即可。详见 [提交插件](https://docs.obsidian.md/Plugins/Releasing/Submit+your+plugin)。
+After a GitHub Release, submit your plugin on [community.obsidian.md](https://community.obsidian.md) with the repository URL. See [Submit your plugin](https://docs.obsidian.md/Plugins/Releasing/Submit+your+plugin).
 
-## 赞助链接
+## Funding links
 
-可在 `manifest.json` 中设置 `fundingUrl`，方便用户赞助：
+Set `fundingUrl` in `manifest.json` to show sponsorship options:
 
 ```json
 {
@@ -179,7 +181,7 @@ node release.mjs --help
 }
 ```
 
-多个链接可写成对象：
+Multiple links as an object:
 
 ```json
 {
@@ -191,6 +193,6 @@ node release.mjs --help
 }
 ```
 
-## API 文档
+## API documentation
 
-Obsidian 插件开发文档：<https://docs.obsidian.md>
+Obsidian plugin development: <https://docs.obsidian.md>
